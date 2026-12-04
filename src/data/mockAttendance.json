@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "organization": "STAS-RG",
+    "title": "BILLBOARD ABSENSI",
+    "subtitle": "Monitoring Mahasiswa Magang & Riset",
+    "timezone": "Asia/Jakarta",
+    "timezoneLabel": "WIB"
+  },
+  "participants": [
+    {
+      "id": "mg-01",
+      "code": "MG-01",
+      "name": "Rafi Ahmad Fauzan",
+      "division": "App & Software Dev",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Lab IT",
+      "time": "07:52 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-02",
+      "code": "MG-02",
+      "name": "Nadia Putri Rahmawati",
+      "division": "App & Software Dev",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Lab IT",
+      "time": "07:58 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-03",
+      "code": "MG-03",
+      "name": "Bagas Wicaksono",
+      "division": "UI/UX Design",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Studio Desain",
+      "time": "08:01 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-04",
+      "code": "MG-04",
+      "name": "Daffa Kurnia Pratama",
+      "division": "IT Security",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Lab Cyber",
+      "time": "08:04 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-05",
+      "code": "MG-05",
+      "name": "Salsaabila Nur Azizah",
+      "division": "Data Engineering",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Ruang Data",
+      "time": "08:07 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-06",
+      "code": "MG-06",
+      "name": "Ilham Ramadhan Putra",
+      "division": "IT Infrastructure",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • NOC Room",
+      "time": "08:12 WIB",
+      "note": ""
+    },
+    {
+      "id": "rs-01",
+      "code": "RS-01",
+      "name": "Alya Zahra Maharani",
+      "division": "AI & Computer Vision",
+      "program": "Riset",
+      "status": "hadir",
+      "location": "On-site • Lab Riset 1",
+      "time": "08:15 WIB",
+      "note": ""
+    },
+    {
+      "id": "rs-02",
+      "code": "RS-02",
+      "name": "Fajar Nugroho Santoso",
+      "division": "IoT & Embedded",
+      "program": "Riset",
+      "status": "hadir",
+      "location": "On-site • Lab Hardware",
+      "time": "08:20 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-10",
+      "code": "MG-10",
+      "name": "Keisha Amanda Wijaya",
+      "division": "App & Software Dev",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Lab IT",
+      "time": "08:23 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-11",
+      "code": "MG-11",
+      "name": "Dimas Aryo Wibowo",
+      "division": "UI/UX Design",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Studio Desain",
+      "time": "08:25 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-12",
+      "code": "MG-12",
+      "name": "Tiara Kusuma Dewi",
+      "division": "Data Engineering",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • Ruang Data",
+      "time": "08:27 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-13",
+      "code": "MG-13",
+      "name": "Hafiz Maulana Akbar",
+      "division": "IT Infrastructure",
+      "program": "Magang",
+      "status": "hadir",
+      "location": "On-site • NOC Room",
+      "time": "08:29 WIB",
+      "note": ""
+    },
+    {
+      "id": "rs-06",
+      "code": "RS-06",
+      "name": "Naufal Hakim Syahputra",
+      "division": "Cyber Security",
+      "program": "Riset",
+      "status": "hadir",
+      "location": "On-site • Lab Cyber",
+      "time": "08:31 WIB",
+      "note": ""
+    },
+    {
+      "id": "rs-07",
+      "code": "RS-07",
+      "name": "Clarissa Melati Putri",
+      "division": "Data Science",
+      "program": "Riset",
+      "status": "hadir",
+      "location": "On-site • Lab Riset 2",
+      "time": "08:34 WIB",
+      "note": ""
+    },
+    {
+      "id": "mg-07",
+      "code": "MG-07",
+      "name": "Bima Sakti Hendrawan",
+      "division": "UI/UX Design",
+      "program": "Magang",
+      "status": "izin",
+      "location": "Di Luar Kampus",
+      "time": "07:30 WIB",
+      "note": "Izin bimbingan tugas akhir di kampus"
+    },
+    {
+      "id": "rs-03",
+      "code": "RS-03",
+      "name": "Rizky Aditya Permana",
+      "division": "Cyber Security",
+      "program": "Riset",
+      "status": "izin",
+      "location": "Daring",
+      "time": "07:45 WIB",
+      "note": "Izin seminar nasional (daring)"
+    },
+    {
+      "id": "mg-14",
+      "code": "MG-14",
+      "name": "Anisa Fitria Handayani",
+      "division": "App & Software Dev",
+      "program": "Magang",
+      "status": "izin",
+      "location": "Kampus",
+      "time": "07:55 WIB",
+      "note": "Izin sidang seminar proposal skripsi"
+    },
+    {
+      "id": "mg-08",
+      "code": "MG-08",
+      "name": "Galih Prasetyo Utomo",
+      "division": "App & Software Dev",
+      "program": "Magang",
+      "status": "sakit",
+      "location": "-",
+      "time": "07:10 WIB",
+      "note": "Demam • Surat keterangan dokter terlampir"
+    },
+    {
+      "id": "rs-04",
+      "code": "RS-04",
+      "name": "Vina Oktaviani Lestari",
+      "division": "Data Science",
+      "program": "Riset",
+      "status": "sakit",
+      "location": "-",
+      "time": "07:40 WIB",
+      "note": "Istirahat medis (1 hari)"
+    },
+    {
+      "id": "mg-09",
+      "code": "MG-09",
+      "name": "Farhan Dzaky Mubarok",
+      "division": "IT Infrastructure",
+      "program": "Magang",
+      "status": "belum",
+      "location": "-",
+      "time": "",
+      "note": "Belum melakukan check-in hari ini"
+    },
+    {
+      "id": "rs-05",
+      "code": "RS-05",
+      "name": "Luthfi Azzam Hidayat",
+      "division": "IoT & Embedded",
+      "program": "Riset",
+      "status": "belum",
+      "location": "-",
+      "time": "",
+      "note": "Belum melakukan check-in hari ini"
+    },
+    {
+      "id": "mg-15",
+      "code": "MG-15",
+      "name": "Syifa Aulia Ramadhani",
+      "division": "Data Engineering",
+      "program": "Magang",
+      "status": "belum",
+      "location": "-",
+      "time": "",
+      "note": "Belum melakukan check-in hari ini"
+    }
+  ]
+}
