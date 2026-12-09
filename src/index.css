@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    font-size: clamp(12px, min(0.85vw, 1.5vh), 30px);
+  }
+
   html,
   body,
   #root {
@@ -17,7 +21,7 @@
 @keyframes slideEnter {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
@@ -26,5 +30,5 @@
 }
 
 .animate-slide-enter {
-  animation: slideEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

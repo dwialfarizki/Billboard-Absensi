@@ -2,7 +2,8 @@ import mockAttendance from '../data/mockAttendance.json';
 
 /**
  * Konfigurasi 4 tab/slide utama pada Billboard Absensi.
- * Kapasitas kartu per halaman disesuaikan agar proporsional di resolusi 1080x1920.
+ * Nilai pageSize berfungsi sebagai fallback bila dimensi layar belum terukur;
+ * saat berjalan di browser, kapasitas dihitung otomatis mengikuti ukuran layar landscape.
  */
 export const SLIDE_CATEGORIES = [
   {
@@ -10,7 +11,7 @@ export const SLIDE_CATEGORIES = [
     number: 1,
     tabLabel: '1. Hadir',
     title: 'Daftar Peserta Hadir',
-    pageSize: 10,
+    pageSize: 9,
     layout: 'grid',
     statusBadgePrefix: '✓',
   },

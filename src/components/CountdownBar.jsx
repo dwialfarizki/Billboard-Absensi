@@ -7,7 +7,7 @@ export function CountdownBar({ progress }) {
 
   return (
     <div
-      className="h-[10px] w-full bg-[#D1FAE5] shrink-0 overflow-hidden"
+      className="h-[0.5rem] w-full bg-[#D1FAE5] shrink-0 overflow-hidden"
       role="progressbar"
       aria-label="Hitung mundur pergantian slide"
       aria-valuemin={0}

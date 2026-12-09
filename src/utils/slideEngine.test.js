@@ -3,6 +3,7 @@ import mockAttendance from '../data/mockAttendance.json';
 import { SLIDE_CATEGORIES } from '../services/attendanceService.js';
 import {
   buildActiveSlideSteps,
+  computeGridCapacity,
   formatNextSlideLabel,
   formatWibDateTime,
   getAdjacentStep,
@@ -28,6 +29,59 @@ describe('mockAttendance.json integrity', () => {
       expect(allowedPrograms.has(p.program)).toBe(true);
       expect(allowedStatuses.has(p.status)).toBe(true);
     }
+  });
+});
+
+describe('computeGridCapacity (Full Responsive Landscape)', () => {
+  it('menyesuaikan kolom & baris untuk HD 1280x720', () => {
+    const grid = computeGridCapacity({
+      viewportWidth: 1280,
+      viewportHeight: 720,
+      rootFontSize: 12,
+      layout: 'grid',
+    });
+    const list = computeGridCapacity({
+      viewportWidth: 1280,
+      viewportHeight: 720,
+      rootFontSize: 12,
+      layout: 'list',
+    });
+    expect(grid).toEqual({ cols: 3, rows: 3, pageSize: 9 });
+    expect(list).toEqual({ cols: 2, rows: 3, pageSize: 6 });
+  });
+
+  it('menyesuaikan kolom & baris untuk Full HD 1920x1080', () => {
+    const grid = computeGridCapacity({
+      viewportWidth: 1920,
+      viewportHeight: 1080,
+      rootFontSize: 16.2,
+      layout: 'grid',
+    });
+    const list = computeGridCapacity({
+      viewportWidth: 1920,
+      viewportHeight: 1080,
+      rootFontSize: 16.2,
+      layout: 'list',
+    });
+    expect(grid).toEqual({ cols: 4, rows: 3, pageSize: 12 });
+    expect(list).toEqual({ cols: 2, rows: 4, pageSize: 8 });
+  });
+
+  it('memanfaatkan lebar ultrawide 2560x1080 dan 4K 3840x2160 secara proporsional', () => {
+    const ultraList = computeGridCapacity({
+      viewportWidth: 2560,
+      viewportHeight: 1080,
+      rootFontSize: 16.2,
+      layout: 'list',
+    });
+    const uhdGrid = computeGridCapacity({
+      viewportWidth: 3840,
+      viewportHeight: 2160,
+      rootFontSize: 30,
+      layout: 'grid',
+    });
+    expect(ultraList.cols).toBe(3);
+    expect(uhdGrid).toEqual({ cols: 4, rows: 4, pageSize: 16 });
   });
 });
 
@@ -70,19 +124,27 @@ describe('paginateItems & buildActiveSlideSteps', () => {
     expect(paginateItems([], 10)).toEqual([]);
   });
 
-  it('otomatis memaginasi kategori Hadir (>10 peserta) dan memberi nomor step akurat', () => {
+  it('otomatis memaginasi kategori Hadir mengikuti kapasitas dinamis landscape', () => {
     const { grouped, counts } = groupAttendanceByStatus(
       mockAttendance.participants
     );
-    const steps = buildActiveSlideSteps(grouped, counts, SLIDE_CATEGORIES);
+    const fhdCapacity = {
+      grid: { cols: 4, rows: 3, pageSize: 12 },
+      list: { cols: 2, rows: 4, pageSize: 8 },
+    };
+    const steps = buildActiveSlideSteps(
+      grouped,
+      counts,
+      SLIDE_CATEGORIES,
+      fhdCapacity
+    );
 
     const hadirSteps = steps.filter((s) => s.categoryKey === 'hadir');
     expect(hadirSteps.length).toBe(2);
-    expect(hadirSteps[0].items.length).toBe(10);
-    expect(hadirSteps[1].items.length).toBe(counts.hadir - 10);
-    expect(hadirSteps[0].pageNumber).toBe(1);
-    expect(hadirSteps[0].totalPages).toBe(2);
-    expect(hadirSteps[1].pageNumber).toBe(2);
+    expect(hadirSteps[0].items.length).toBe(12);
+    expect(hadirSteps[1].items.length).toBe(counts.hadir - 12);
+    expect(hadirSteps[0].cols).toBe(4);
+    expect(hadirSteps[0].rows).toBe(3);
     expect(steps[0].stepIndex).toBe(1);
     expect(steps[steps.length - 1].stepIndex).toBe(steps.length);
   });
@@ -99,7 +161,7 @@ describe('paginateItems & buildActiveSlideSteps', () => {
     expect(steps.every((s) => s.totalSteps === 2)).toBe(true);
   });
 
-  it('otomatis memaginasi slide 1 kolom jika melebihi kapasitas 6 kartu', () => {
+  it('otomatis memaginasi slide list jika melebihi kapasitas layar', () => {
     const sevenIzin = Array.from({ length: 7 }, (_, i) => ({
       id: `iz-${i}`,
       code: `MG-${i}`,
@@ -109,7 +171,10 @@ describe('paginateItems & buildActiveSlideSteps', () => {
       status: 'izin',
     }));
     const { grouped, counts } = groupAttendanceByStatus(sevenIzin);
-    const steps = buildActiveSlideSteps(grouped, counts, SLIDE_CATEGORIES);
+    const steps = buildActiveSlideSteps(grouped, counts, SLIDE_CATEGORIES, {
+      grid: { cols: 3, rows: 3, pageSize: 9 },
+      list: { cols: 2, rows: 3, pageSize: 6 },
+    });
 
     expect(steps.length).toBe(2);
     expect(steps[0].items.length).toBe(6);

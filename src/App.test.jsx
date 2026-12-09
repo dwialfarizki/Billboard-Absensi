@@ -4,9 +4,23 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import App from './App.jsx';
 import * as attendanceService from './services/attendanceService.js';
 
-describe('Billboard Absensi App', () => {
+function setViewportSize(width, height) {
+  Object.defineProperty(window, 'innerWidth', {
+    configurable: true,
+    writable: true,
+    value: width,
+  });
+  Object.defineProperty(window, 'innerHeight', {
+    configurable: true,
+    writable: true,
+    value: height,
+  });
+}
+
+describe('Billboard Absensi App (Full Responsive Landscape)', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    setViewportSize(1920, 1080);
   });
 
   afterEach(() => {
@@ -14,7 +28,7 @@ describe('Billboard Absensi App', () => {
     vi.useRealTimers();
   });
 
-  it('merender header, logo STAS-RG, jam WIB, 4 tab, indeks kehadiran, dan paginasi Hadir Hal 1/2', async () => {
+  it('merender layar penuh landscape, header, jam WIB, 4 tab, indeks kehadiran, dan paginasi Hadir 4x3 di 1920x1080', async () => {
     render(<App />);
 
     await waitFor(() => {
@@ -22,8 +36,12 @@ describe('Billboard Absensi App', () => {
     });
 
     const canvas = screen.getByTestId('billboard-canvas');
-    expect(canvas.style.width).toBe('1080px');
-    expect(canvas.style.height).toBe('1920px');
+    expect(canvas.className).toContain('w-screen');
+    expect(canvas.className).toContain('h-screen');
+
+    const hadirGrid = screen.getByTestId('hadir-grid');
+    expect(hadirGrid.style.gridTemplateColumns).toBe('repeat(4, minmax(0, 1fr))');
+    expect(hadirGrid.style.gridTemplateRows).toBe('repeat(3, minmax(0, 1fr))');
 
     expect(screen.getByAltText('Logo STAS-RG')).toBeTruthy();
     expect(screen.getByText('BILLBOARD ABSENSI')).toBeTruthy();
@@ -43,17 +61,40 @@ describe('Billboard Absensi App', () => {
     expect(screen.getByText('14 / 22 Peserta Hadir')).toBeTruthy();
     expect(screen.getByText('10 MAGANG • 4 RISET')).toBeTruthy();
 
-    // Paginasi Hadir Hal. 1/2 (10 kartu) -> berikutnya Hal. 2/2
+    // Di 1920x1080: 12 kartu di Hal. 1/2, 2 kartu tersisa (RS-06, RS-07) di Hal. 2/2
     expect(screen.getByText('Hal. 1/2')).toBeTruthy();
     expect(screen.getByText('HALAMAN 1 / 5')).toBeTruthy();
     expect(screen.getByText('Berikutnya: 1. Hadir (Hal. 2/2)')).toBeTruthy();
     expect(screen.getByText('MG-01')).toBeTruthy();
-    expect(screen.queryByText('MG-12')).toBeNull();
+    expect(screen.queryByText('RS-06')).toBeNull();
 
     // Ringkasan footer
     expect(
       screen.getByText('Hadir: 14 • Izin: 3 • Sakit: 2 • Belum: 3')
     ).toBeTruthy();
+  });
+
+  it('menyesuaikan jumlah kolom & kapasitas otomatis ketika ukuran layar berubah ke 1280x720', async () => {
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Daftar Peserta Hadir')).toBeTruthy();
+    });
+
+    expect(screen.getByTestId('hadir-grid').style.gridTemplateColumns).toBe(
+      'repeat(4, minmax(0, 1fr))'
+    );
+
+    act(() => {
+      setViewportSize(1280, 720);
+      window.dispatchEvent(new Event('resize'));
+    });
+
+    expect(screen.getByTestId('hadir-grid').style.gridTemplateColumns).toBe(
+      'repeat(3, minmax(0, 1fr))'
+    );
+    // Di 1280x720 kapasitas 3x3 = 9 kartu -> kartu ke-10 (MG-11) pindah ke halaman 2
+    expect(screen.queryByText('MG-11')).toBeNull();
   });
 
   it('mendukung kontrol manual (‹ / ›), jeda/putar, dan pengatur durasi (6d / 10d)', async () => {
@@ -69,7 +110,7 @@ describe('Billboard Absensi App', () => {
     // Langkah ke Hadir Hal. 2/2
     fireEvent.click(nextBtn);
     expect(screen.getByText('Hal. 2/2')).toBeTruthy();
-    expect(screen.getByText('MG-12')).toBeTruthy();
+    expect(screen.getByText('RS-06')).toBeTruthy();
     expect(screen.getByText('Berikutnya: 2. Izin')).toBeTruthy();
 
     // Langkah ke 2. Izin
@@ -197,7 +238,6 @@ describe('Billboard Absensi App', () => {
 
     expect(screen.getByText('Daftar Peserta Hadir')).toBeTruthy();
 
-    // Majukan timer secara bertahap (200ms per langkah karena delta clamp 250ms) hingga 6.2 detik
     await act(async () => {
       for (let i = 0; i < 32; i += 1) {
         vi.advanceTimersByTime(200);
